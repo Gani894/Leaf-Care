@@ -1,73 +1,74 @@
-# Welcome to your Lovable project
+# LeafCare AI — Plant Disease Detection & Diagnostics
 
-## Project info
+AI-powered web application for detecting plant leaf diseases across **38 PlantVillage classes** covering **14 crop species**. Upload or capture a leaf photo to get instant diagnosis, confidence scores, severity analysis, treatment recommendations, and downloadable PDF reports.
 
-**URL**: https://lovable.dev/projects/a1bb3634-fa6d-42bf-9d9d-50eed25091cb
+## Features
 
-## How can I edit this code?
+- **Image Upload & Camera Capture:** Drag-and-drop upload or mobile camera capture (`JPG`, `PNG`, `WEBP` up to 10MB).
+- **AI Disease Classification:** Classifies leaf images into 38 PlantVillage classes via the `predict-disease` Supabase Edge Function powered by Gemini Vision (`google/gemini-2.5-flash`), with non-leaf image validation.
+- **Confidence & Severity Analysis:** Displays prediction confidence alongside an interactive SVG circular severity gauge (`0–100%`: Low, Moderate, High).
+- **Cause & Treatment Guidance:** Looks up detailed disease causes and recommended treatments from a local 38-class knowledge base.
+- **PDF Diagnostic Reports:** Generates and downloads structured reports directly in the browser using `jsPDF`.
+- **Disease Encyclopedia (`/diseases`):** Browse all 38 supported healthy and diseased plant classes grouped by crop species.
 
-There are several ways of editing your application.
+## Supported Crops (14 Species / 38 Classes)
 
-**Use Lovable**
+Apple, Blueberry, Cherry, Corn (Maize), Grape, Orange, Peach, Bell Pepper, Potato, Raspberry, Soybean, Squash, Strawberry, and Tomato.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/a1bb3634-fa6d-42bf-9d9d-50eed25091cb) and start prompting.
+## Tech Stack
 
-Changes made via Lovable will be committed automatically to this repo.
+- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui (Radix UI), React Router, Lucide Icons, jsPDF
+- **Backend / AI:** Supabase Edge Functions (Deno) + Gemini Vision (`google/gemini-2.5-flash`)
+- **Optional Python Backend Guide:** See [BACKEND_SETUP.md](./BACKEND_SETUP.md) for FastAPI + EfficientNetB4 setup instructions.
 
-**Use your preferred IDE**
+## Project Structure
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+```text
+├── public/
+├── src/
+│   ├── components/
+│   │   ├── ui/                  # shadcn/ui primitives
+│   │   ├── ImageUpload.tsx      # Drag & drop + camera upload
+│   │   ├── ResultsDisplay.tsx   # Diagnosis view & PDF export
+│   │   └── SeverityGauge.tsx    # Circular SVG severity gauge
+│   ├── data/
+│   │   └── diseaseDatabase.ts   # 38-class PlantVillage cause & cure info
+│   ├── integrations/supabase/   # Supabase client & types
+│   ├── pages/
+│   │   ├── Index.tsx            # Home & image analysis workflow
+│   │   ├── Diseases.tsx         # Supported diseases directory
+│   │   └── NotFound.tsx         # 404 page
+│   └── App.tsx                  # Router & providers
+├── supabase/
+│   └── functions/predict-disease/
+│       └── index.ts             # Edge function for leaf image analysis
+├── .env.example                 # Environment variable template
+└── package.json
 ```
 
-**Edit a file directly in GitHub**
+## Getting Started
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-**Use GitHub Codespaces**
+2. **Configure environment variables:**
+   Copy `.env.example` to `.env` and fill in your Supabase project credentials:
+   ```env
+   VITE_SUPABASE_PROJECT_ID="your-supabase-project-id"
+   VITE_SUPABASE_PUBLISHABLE_KEY="your-supabase-publishable-key"
+   VITE_SUPABASE_URL="https://your-project-id.supabase.co"
+   ```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+3. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
+   The app runs on `http://localhost:8080/`.
 
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/a1bb3634-fa6d-42bf-9d9d-50eed25091cb) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+4. **Build & lint:**
+   ```bash
+   npm run lint
+   npm run build
+   ```
